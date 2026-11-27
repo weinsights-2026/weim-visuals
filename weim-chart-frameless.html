@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Priorities and Critical Uncertainties | World Energy Issues Monitor 2027</title>
+<style>
+  /* Brandon Text is licensed: inherited on worldenergy.org if the site loads it; otherwise falls back. */
+  :root {
+    --ink: #141E28; --sub: #55606D; --muted: #8A95A2; --line: #E6EAEF; --rail: #F1F4F7; --soft: #F6F8FA;
+    --navy: #1F4959; --accent: #2E86DE; --accent-soft: #E8F2FC; --accent-dark: #1B5FA6;
+  }
+  .cu-view { --accent: #EB6D07; --accent-soft: #FDF0E6; --accent-dark: #B85404; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  .wrap { font-family: 'Brandon Text', 'brandon-text', 'Brandon Grotesque', 'brandon-grotesque', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink); max-width: 920px; margin: 0 auto; padding: 8px 4px 4px; }
+  .card { background: transparent; }
+
+  /* Top band */
+  .band { padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); transition: color .3s; }
+  .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: background .3s; }
+  h3 { margin: 8px 0 4px; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  .sub { margin: 0; font-size: 14px; color: var(--sub); }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .select-wrap { position: relative; }
+  .select-wrap label { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--muted); pointer-events: none; text-transform: uppercase; letter-spacing: .06em; }
+  select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink);
+    padding: 10px 40px 10px 76px; min-height: 42px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355606D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; transition: border-color .2s; }
+  select:hover, select:focus { border-color: var(--navy); outline: none; }
+  .toggle { display: inline-flex; padding: 4px; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+  .toggle button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; min-height: 34px; border-radius: 999px; border: 0;
+    background: transparent; color: var(--sub); cursor: pointer; transition: all .25s; white-space: nowrap; }
+  .toggle button:hover { color: var(--ink); }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(20, 30, 40, .18); }
+
+  /* Insight */
+  .insight { display: flex; align-items: center; gap: 14px; margin: 20px 0 6px; padding: 14px 16px; background: var(--accent-soft); border-radius: 14px; transition: background .3s; }
+  .insight .big { font-size: 30px; font-weight: 700; line-height: 1; color: var(--accent-dark); white-space: nowrap; transition: color .3s; }
+  .insight p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
+  .insight b { font-weight: 700; }
+
+  /* Rows */
+  .rows { padding: 8px 0 4px; }
+  .row { display: grid; grid-template-columns: 30px minmax(120px, 34%) 1fr; align-items: center; gap: 12px; padding: 7px 0; border-radius: 10px; cursor: default; transition: opacity .2s; }
+  .rank { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--sub); background: var(--rail); }
+  .row.top .rank { background: var(--accent); color: #fff; }
+  .name { font-size: 14px; line-height: 1.25; }
+  .row.top .name { font-weight: 700; }
+  .rail { position: relative; height: 26px; background: var(--rail); border-radius: 999px; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: var(--accent); opacity: .55;
+    transition: width .7s cubic-bezier(.2,.7,.2,1), background .3s; }
+  .row.top .fill { background: var(--accent); opacity: 1; }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; transition: left .7s cubic-bezier(.2,.7,.2,1); }
+  .rows.hovering .row:not(.on) { opacity: .35; }
+  .rows.hovering .row.on .fill { opacity: 1; }
+
+  /* Footer */
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0 8px; border-top: 1px solid var(--line); margin-top: 8px; font-size: 12px; color: var(--sub); }
+  .badge[hidden] { display: none !important; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: #FFF1E4; color: #A24A00; }
+
+  @media (max-width: 560px) {
+    .band { padding: 0 0 14px; } .insight { margin: 14px 0 2px; } .rows { padding: 6px 0 4px; } .foot { padding: 10px 0 6px; }
+    .row { grid-template-columns: 26px 1fr; row-gap: 6px; } .rail { grid-column: 1 / -1; }
+    .controls { flex-direction: column; align-items: stretch; } select { width: 100%; } .toggle { width: 100%; } .toggle button { flex: 1; font-size: 13px; padding: 8px 10px; }
+    .insight .big { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill, .val { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="band">
+      <p class="eyebrow" id="eyebrow">Action Priorities</p>
+      <h3 id="title">Electricity system issues lead the Action Priorities</h3>
+      <p class="sub" id="sub">Share of leaders rating each issue an Action Priority (%)</p>
+      <div class="controls">
+        <div class="select-wrap">
+          <label for="region">Region</label>
+          <select id="region"></select>
+        </div>
+        <div class="toggle" role="group" aria-label="Choose a view">
+          <button type="button" data-v="ap" aria-pressed="true">Action Priorities</button>
+          <button type="button" data-v="cu" aria-pressed="false">Critical Uncertainties</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight" aria-live="polite"><div class="big" id="big">55%</div><p id="insight"></p></div>
+    <div class="rows" id="rows"></div>
+
+    <div class="foot">
+      <span>Source: World Energy Issues Monitor 2027, World Energy Council.</span>
+      <span class="badge" id="badge" hidden>Dummy data for layout only</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var VIEWS = {
+    ap: { eyebrow: 'Action Priorities', label: 'an Action Priority',
+      title: 'Electricity system issues lead the Action Priorities',
+      sub: 'Share of leaders rating each issue an Action Priority (%)',
+      // From the 2027 draft
+      data: [['Electrification & System Expansion', 55], ['Power Grids', 53], ['Storage & Flexibility', 50], ['Infrastructure Planning', 47],
+             ['Energy Users & Demand', 42], ['Interoperability', 37], ['Nature, Land & Water', 34], ['Low-carbon Fuels', 29]] },
+    cu: { eyebrow: 'Critical Uncertainties', label: 'a Critical Uncertainty',
+      title: 'Peace & Stability is the top Critical Uncertainty',
+      sub: 'Share of leaders rating each issue a Critical Uncertainty (%)',
+      // DUMMY VALUES. Issues from the draft; replace percentages with survey data.
+      data: [['Peace & Stability', 41], ['Supply Chain Security', 33], ['Global Cooperation & Trade Rules', 31], ['Market Rules & Incentives', 28],
+             ['Financing & Investment Confidence', 27], ['Digital & AI', 26], ['System Resilience', 24], ['Trust & Local Benefits', 22]] }
+  };
+  // ===== Regions: GLOBAL Action Priorities are from the draft; everything else is DUMMY DATA. =====
+  var REGIONS = ['Global', 'Africa', 'Asia Pacific & South Asia', 'Europe', 'Latin America & the Caribbean', 'Middle East & Gulf States', 'North America'];
+  var SHIFTS = {
+    'Africa': { 'Energy Users & Demand': 9, 'Financing & Investment Confidence': 10, 'Power Grids': 6, 'Digital & AI': -8, 'Low-carbon Fuels': -6 },
+    'Asia Pacific & South Asia': { 'Storage & Flexibility': 6, 'Low-carbon Fuels': 7, 'Supply Chain Security': 6, 'Global Cooperation & Trade Rules': 5 },
+    'Europe': { 'Supply Chain Security': 9, 'Interoperability': 7, 'Market Rules & Incentives': 6, 'Peace & Stability': 5, 'Electrification & System Expansion': -4 },
+    'Latin America & the Caribbean': { 'Nature, Land & Water': 12, 'Financing & Investment Confidence': 6, 'Peace & Stability': -12, 'Infrastructure Planning': 5 },
+    'Middle East & Gulf States': { 'Low-carbon Fuels': 18, 'Nature, Land & Water': 8, 'Trust & Local Benefits': -8, 'Peace & Stability': 6 },
+    'North America': { 'Digital & AI': 10, 'Power Grids': 7, 'Global Cooperation & Trade Rules': 8, 'Trust & Local Benefits': 7, 'Energy Users & Demand': -6 }
+  };
+  var MAX = 68; // headroom so value labels never run off the bar
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+  function jitter(seed) { var x = Math.sin(seed) * 10000; return Math.round((x - Math.floor(x)) * 8 - 4); }
+  function dataFor(v, r) {
+    var base = VIEWS[v].data;
+    if (r === 'Global') return base.slice();
+    return base.map(function (d) {
+      return [d[0], Math.max(8, Math.min(MAX - 2, d[1] + ((SHIFTS[r] || {})[d[0]] || 0) + jitter(hash(r + d[0]))))];
+    }).sort(function (a, b) { return b[1] - a[1]; });
+  }
+
+  var view = 'ap', region = 'Global';
+  var card = document.getElementById('card'), rowsEl = document.getElementById('rows'), sel = document.getElementById('region');
+  REGIONS.forEach(function (r) { var o = document.createElement('option'); o.textContent = r; sel.appendChild(o); });
+
+  function render() {
+    var V = VIEWS[view], data = dataFor(view, region), real = view === 'ap' && region === 'Global';
+    card.classList.toggle('cu-view', view === 'cu');
+    document.getElementById('eyebrow').textContent = V.eyebrow + ' · ' + region;
+    document.getElementById('title').textContent = V.title;
+    document.getElementById('sub').textContent = V.sub;
+    document.getElementById('badge').hidden = real;
+    document.getElementById('big').textContent = data[0][1] + '%';
+    var ins = document.getElementById('insight');
+    ins.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = data[0][0];
+    ins.appendChild(b);
+    ins.appendChild(document.createTextNode(' tops the list' + (region === 'Global' ? ' globally' : ' in ' + region) + ': ' + data[0][1] + '% of leaders rate it ' + V.label + '.'));
+
+    rowsEl.innerHTML = '';
+    var fills = [];
+    data.forEach(function (d, i) {
+      var row = document.createElement('div'); row.className = 'row' + (i === 0 ? ' top' : '');
+      row.innerHTML = '<span class="rank"></span><span class="name"></span><div class="rail"><div class="fill"></div><span class="val"></span></div>';
+      row.querySelector('.rank').textContent = i + 1;
+      row.querySelector('.name').textContent = d[0];
+      var val = row.querySelector('.val'); val.textContent = d[1] + '%'; val.style.left = '8px';
+      var pct = d[1] / MAX * 100;
+      fills.push([row.querySelector('.fill'), val, pct]);
+      row.addEventListener('mouseenter', function () { rowsEl.classList.add('hovering'); row.classList.add('on'); });
+      row.addEventListener('mouseleave', function () { rowsEl.classList.remove('hovering'); row.classList.remove('on'); });
+      rowsEl.appendChild(row);
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      fills.forEach(function (f) { f[0].style.width = f[2] + '%'; f[1].style.left = 'calc(' + f[2] + '% + 10px)'; });
+    }); });
+  }
+
+  sel.addEventListener('change', function () { region = sel.value; render(); });
+  document.querySelectorAll('.toggle button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      view = btn.dataset.v;
+      document.querySelectorAll('.toggle button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn); });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
