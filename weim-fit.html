@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#002B3B; --blue:#1290FF; --orange:#ED7004; --sub:#5F6E78; --line:#E6E9ED; --off:#E3E7EB; }
   * { box-sizing:border-box; }
-  html, body { margin:0; background:#fff; }
+  html, body { margin:0; background:#fff; overflow:hidden; }
   .wrap { font-family:freight-sans-pro,'Helvetica Neue',Arial,sans-serif; font-weight:500; color:var(--navy); max-width:1100px; margin:0 auto; padding:10px 6px 14px; }
 
   .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -40,8 +40,21 @@
 
   .foot { font-size:12px; color:var(--sub); margin-top:12px; }
 
-  @media (max-width:900px) {
-    .cards { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding:2px 2px 10px; -webkit-overflow-scrolling:touch; }
+  @media (min-width:641px) and (max-width:1000px) {
+    .cards { gap:12px; }
+    .face { padding:20px 18px 18px; }
+    .hd h3 { font-size:18px; }
+    .tag { display:none; }
+    .exp { font-size:14px; }
+    .num { font-size:52px; }
+    .mini .cap { font-size:13px; }
+    .more { padding:0 18px 14px; top:58px; }
+    .fact { padding:8px 0; }
+    .fact strong { font-size:23px; }
+    .fact span { font-size:13px; }
+  }
+  @media (max-width:640px) {
+    .cards { display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:14px; padding:2px 2px 10px; -webkit-overflow-scrolling:touch; }
     .card { flex:0 0 86%; scroll-snap-align:start; }
     }
 </style>
