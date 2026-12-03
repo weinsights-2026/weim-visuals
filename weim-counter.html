@@ -6,16 +6,18 @@
 <title>WEIM 2027 – in numbers</title>
 <link rel="stylesheet" href="https://use.typekit.net/gkl4jfh.css">
 <style>
-  html, body { margin: 0; padding: 0; background: #ffffff; }
+  html, body { margin: 0; padding: 0; background: #ffffff; height: 100%; overflow: hidden; }
   * { box-sizing: border-box; }
 
   .counter {
     font-family: freight-sans-pro, 'Helvetica Neue', Arial, sans-serif;
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 18px 12px;
+    padding: 10px 8px;
   }
 
   .item {
@@ -27,7 +29,7 @@
   .item:first-child { border-left: 0; }
 
   .num {
-    font-size: clamp(26px, 6.6vw, 68px);
+    font-size: clamp(26px, 6vw, 56px);
     font-weight: 600;
     line-height: 1;
     color: #0A344A;
@@ -41,7 +43,7 @@
     width: 40px;
     height: 3px;
     background: #EB6D07;
-    margin: clamp(10px, 1.6vw, 16px) auto;
+    margin: clamp(8px, 1.3vw, 12px) auto;
   }
 
   .label {
@@ -80,35 +82,30 @@
 
 <script>
 (function () {
-  var els = document.querySelectorAll('[data-to]');
-  var duration = 1800, steps = 60, started = false;
-
+  var els = [].slice.call(document.querySelectorAll('[data-to]'));
+  var duration = 1400;
   function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-
-  function run() {
-    if (started) return; started = true;
-    var i = 0;
-    els.forEach(function (el) { el.textContent = '0'; });
-    var timer = setInterval(function () {
-      i++;
-      var t = i / steps;
-      var eased = 1 - Math.pow(1 - t, 3);          // ease-out
-      els.forEach(function (el) {
-        var to = +el.getAttribute('data-to');
-        el.textContent = fmt(Math.round(to * eased));
-      });
-      if (i >= steps) clearInterval(timer);
-    }, duration / steps);
+  // Fix each number's width at its final size so the layout doesn't jiggle while counting
+  els.forEach(function (el) {
+    el.style.display = 'inline-block'; el.style.textAlign = 'right';
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    el.textContent = '0';
+  });
+  var start = null;
+  function frame(ts) {
+    if (start === null) start = ts;
+    var t = Math.min((ts - start) / duration, 1);
+    var e = 1 - Math.pow(1 - t, 3);
+    els.forEach(function (el) { el.textContent = fmt(Math.round(+el.getAttribute('data-to') * e)); });
+    if (t < 1) requestAnimationFrame(frame);
   }
-
-  // Start when visible; fall back to starting straight away
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { run(); io.disconnect(); }
-    }, { threshold: 0.3 });
-    io.observe(document.querySelector('.counter'));
-    setTimeout(run, 2500);
-  } else { run(); }
+  function go() { requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      els.forEach(function (el) { el.style.minWidth = ''; el.textContent = fmt(+el.getAttribute('data-to')); el.style.minWidth = el.getBoundingClientRect().width + 'px'; el.textContent = '0'; });
+      go();
+    });
+  } else { go(); }
 })();
 </script>
 <script>
