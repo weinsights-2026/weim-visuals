@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Priorities and Critical Uncertainties | World Energy Issues Monitor 2027</title>
+<link rel="stylesheet" href="https://use.typekit.net/gkl4jfh.css">
+<style>
+  /* Brandon Text is licensed: inherited on worldenergy.org if the site loads it; otherwise falls back. */
+  :root {
+    --ink: #141E28; --sub: #55606D; --muted: #8A95A2; --line: #E6EAEF; --rail: #F1F4F7; --soft: #F6F8FA;
+    --navy: #1F4959; --accent: #2E86DE; --accent-soft: #E8F2FC; --accent-dark: #1B5FA6;
+  }
+  .cu-view { --accent: #EB6D07; --accent-soft: #FDF0E6; --accent-dark: #B85404; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; height: 100%; overflow: hidden; }
+  /* fill the frame exactly: rows spread out so there is no empty band at the bottom */
+  .wrap { height: 100%; display: flex; flex-direction: column; }
+  .card { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .wrap { font-family: freight-sans-pro, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink); max-width: 920px; margin: 0 auto; padding: 8px 4px 4px; }
+  .card { background: transparent; }
+
+  /* Top band */
+  .band { padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); transition: color .3s; }
+  .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: background .3s; }
+  h3 { margin: 8px 0 4px; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  .sub { margin: 0; font-size: 14px; color: var(--sub); }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .select-wrap { flex: 1 1 auto; min-width: 0; }
+  .select-wrap select { width: 100%; text-overflow: ellipsis; }
+  .toggle { flex: 0 0 auto; }
+  .toggle .short { display: none; }
+  #filter { padding-left: 64px; }
+  @media (max-width: 760px) { .toggle .long { display: none; } .toggle .short { display: inline; } .toggle button { font-size: 12px; padding: 8px 10px; } .select-wrap label { display: none; } #filter { padding-left: 14px; } }
+  .select-wrap { position: relative; }
+  .select-wrap label { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--muted); pointer-events: none; text-transform: uppercase; letter-spacing: .06em; }
+  select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink);
+    padding: 10px 40px 10px 76px; min-height: 42px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355606D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; transition: border-color .2s; }
+  select:hover, select:focus { border-color: var(--navy); outline: none; }
+  .toggle { display: inline-flex; padding: 4px; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+  .toggle button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; min-height: 34px; border-radius: 999px; border: 0;
+    background: transparent; color: var(--sub); cursor: pointer; transition: all .25s; white-space: nowrap; }
+  .toggle button:hover { color: var(--ink); }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(20, 30, 40, .18); }
+
+  /* Insight */
+  .insight { display: flex; align-items: center; gap: 14px; margin: 20px 0 6px; padding: 14px 16px; background: var(--accent-soft); border-radius: 14px; transition: background .3s; }
+  .insight .big { font-size: 30px; font-weight: 700; line-height: 1; color: var(--accent-dark); white-space: nowrap; transition: color .3s; }
+  .insight p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
+  .insight b { font-weight: 700; }
+
+  /* Rows */
+  .rows { padding: 8px 0 4px; }
+  .row { display: grid; grid-template-columns: 30px minmax(120px, 34%) 1fr; align-items: center; gap: 12px; padding: 7px 0; border-radius: 10px; cursor: default; transition: opacity .2s; }
+  .rank { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--sub); background: var(--rail); }
+  .row.top .rank { background: var(--accent); color: #fff; }
+  .name { font-size: 14px; line-height: 1.25; }
+  .row.top .name { font-weight: 700; }
+  .rail { position: relative; height: 26px; background: var(--rail); border-radius: 999px; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: var(--accent); opacity: .55;
+    transition: width .7s cubic-bezier(.2,.7,.2,1), background .3s; }
+  .row.top .fill { background: var(--accent); opacity: 1; }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; transition: left .7s cubic-bezier(.2,.7,.2,1); }
+  .rows.hovering .row:not(.on) { opacity: .35; }
+  .rows.hovering .row.on .fill { opacity: 1; }
+
+  /* Footer */
+  .gmark { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; transition: left .7s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  .gmark[hidden] { display: none !important; }
+  .val small { font-weight: 500; color: var(--sub); margin-left: 4px; }
+  .gkey { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); margin: 2px 0 0; }
+  .gkey i { width: 3px; height: 14px; background: var(--ink); border-radius: 2px; display: inline-block; }
+  .gkey[hidden] { display: none !important; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0 8px; border-top: 1px solid var(--line); margin-top: 8px; font-size: 12px; color: var(--sub); }
+  .badge[hidden] { display: none !important; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: #FFF1E4; color: #A24A00; }
+
+  @media (max-width: 820px) {
+    .band { padding: 0 0 14px; } .insight { margin: 14px 0 2px; } .rows { padding: 6px 0 4px; } .foot { padding: 10px 0 6px; }
+    .row { grid-template-columns: 22px 40% 1fr; gap: 8px; padding: 6px 0; } .rank { width: 22px; height: 22px; font-size: 11px; } .name { font-size: 13px; } .rail { height: 22px; } .val { font-size: 12px; } .val small { display: none; }
+    .insight { padding: 10px 12px; gap: 10px; } .insight p { font-size: 13px; }
+    .controls { flex-wrap: wrap; } .select-wrap { flex: 1 1 100%; } .toggle { flex: 1 1 100%; } .toggle button { flex: 1; }
+    #filter { padding-left: 14px; font-size: 13px; } .select-wrap label { display: none; }
+    .insight .big { font-size: 26px; }
+    .insight { display: none; }
+    .row { grid-template-columns: 22px 48% 1fr; padding: 4px 0; } .name { font-size: 12.5px; line-height: 1.2; } .rail { height: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill, .val { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="controls">
+      <div class="select-wrap">
+        <label for="filter">View</label>
+        <select id="filter" aria-label="Region or sector"></select>
+      </div>
+      <div class="toggle" role="group" aria-label="Choose a view">
+        <button type="button" data-v="ap" aria-pressed="true"><span class="long">Action Priorities</span><span class="short">Priorities</span></button>
+        <button type="button" data-v="cu" aria-pressed="false"><span class="long">Critical Uncertainties</span><span class="short">Uncertainties</span></button>
+      </div>
+    </div>
+
+    <div class="insight" aria-live="polite"><div class="big" id="big">55%</div><p id="insight"></p></div>
+    <div class="rows" id="rows"></div>
+    <div class="gkey" id="gkey" hidden><i></i>Global average</div>
+
+    <div class="foot">
+      <span>Source: World Energy Issues Monitor 2027, World Energy Council.</span>
+      <span id="basis"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Final 2027 results. Share of valid, role-weighted answers rating each issue
+  // a Critical Uncertainty (cu) or an Action Priority (ap), in %. Aggregated percentages only.
+  var ISSUES = {
+    PS: 'Peace & Stability Risks', SC: 'Supply Chain Security', GC: 'Global Cooperation & Trade Rules',
+    FI: 'Financing & Investment Confidence', ES: 'Economic Security & Industrial Competitiveness',
+    EL: 'Electrification & Energy System Expansion', AA: 'Energy Access & Affordability',
+    TA: 'Trust, Acceptance & Local Benefits', DT: 'Energy Users & Demand Transformation',
+    AD: 'Climate Adaptation & Resilience', NL: 'Nature, Land & Water Solutions', CI: 'Circularity & Materials Footprint',
+    IP: 'Infrastructure Planning & Delivery Speed', MR: 'Market Rules & Transition Incentives',
+    SR: 'System Risk Preparedness & Dynamic Resilience', SK: 'Skills & Institutional Capacity',
+    DA: 'Digital & AI in Energy Systems', ST: 'Storage & Flexibility', PG: 'Power Grids', IO: 'Interoperability',
+    LC: 'Low-carbon Fuels & Infrastructure', NN: 'Next-Generation Nuclear'
+  };
+  // [CU, AP] per issue
+  var DATA = {
+    'Global': {PS:[43,27],SC:[26,42],MR:[24,35],SR:[22,39],EL:[21,53],IP:[21,45],DA:[20,44],GC:[19,40],AD:[19,39],FI:[19,37],PG:[18,50],ES:[16,47],LC:[16,29],ST:[15,50],NN:[15,23],NL:[15,39],TA:[14,31],AA:[14,43],IO:[13,38],SK:[12,41],DT:[11,42],CI:[9,35]},
+    // regions
+    'Africa': {MR:[32,31],FI:[28,48],SC:[25,42],PS:[24,32],DA:[24,41],AD:[24,38],IP:[22,40],EL:[22,60],GC:[20,32],IO:[19,36],SR:[19,45],SK:[17,53],ES:[17,54],PG:[16,59],LC:[16,41],AA:[15,62],TA:[15,35],DT:[14,52],NN:[14,25],ST:[14,48],NL:[13,45],CI:[8,48]},
+    'Asia': {PS:[44,26],SC:[25,38],GC:[23,33],SR:[23,39],EL:[23,53],MR:[22,39],AD:[20,42],FI:[20,41],IP:[19,50],DA:[18,45],PG:[17,50],ES:[17,45],AA:[17,42],NN:[16,23],NL:[16,34],TA:[15,35],LC:[15,32],ST:[13,49],DT:[12,44],IO:[12,37],SK:[12,42],CI:[9,31]},
+    'Europe': {PS:[50,24],MR:[25,32],SC:[24,45],IP:[24,41],SR:[22,40],EL:[22,52],DA:[20,45],ES:[20,42],LC:[19,21],GC:[19,43],AD:[17,41],FI:[17,31],PG:[16,48],NL:[15,37],TA:[14,28],NN:[14,25],AA:[14,38],ST:[11,58],DT:[11,38],IO:[10,41],CI:[9,35],SK:[9,42]},
+    'Latin America & the Caribbean': {PS:[35,23],MR:[32,34],SR:[26,36],EL:[26,49],AD:[25,36],PG:[24,54],FI:[23,37],SC:[23,38],NN:[21,15],IP:[20,49],LC:[20,30],ST:[19,47],NL:[19,41],TA:[18,37],GC:[17,33],ES:[16,52],DA:[15,48],AA:[15,47],SK:[15,43],DT:[14,44],IO:[14,45],CI:[10,37]},
+    'Middle East & Gulf States': {PS:[53,29],SC:[36,41],ST:[26,36],DA:[24,36],IO:[21,30],SR:[12,32],GC:[12,60],FI:[12,31],LC:[10,34],ES:[9,43],AD:[9,39],IP:[9,46],PG:[8,48],SK:[8,27],AA:[7,25],CI:[7,23],EL:[7,48],NL:[6,55],NN:[6,17],MR:[5,37],TA:[5,17],DT:[3,39]},
+    'North America': {PS:[37,36],PG:[33,38],SC:[28,52],IP:[28,44],SR:[26,45],GC:[25,42],EL:[25,59],MR:[25,38],ST:[25,40],SK:[22,34],AD:[20,33],DA:[19,55],NL:[18,28],NN:[18,24],TA:[16,35],ES:[13,54],IO:[12,38],FI:[12,48],AA:[12,46],DT:[11,37],LC:[10,32],CI:[8,32]},
+    // sectors
+    'Fossil fuels': {PS:[48,23],MR:[33,29],FI:[26,34],SC:[23,51],SR:[23,38],PG:[21,40],AD:[20,40],GC:[20,32],EL:[19,48],IP:[19,42],NL:[19,37],LC:[18,33],TA:[17,34],ST:[16,46],IO:[14,36],NN:[14,23],DA:[13,50],CI:[13,31],ES:[12,55],DT:[12,32],SK:[10,47],AA:[9,44]},
+    'Renewables': {PS:[36,28],MR:[24,35],EL:[24,50],SC:[24,44],FI:[23,43],PG:[23,46],GC:[22,32],IP:[20,46],SR:[18,42],ST:[17,46],NN:[15,18],LC:[15,30],DT:[15,43],AD:[15,43],ES:[14,50],DA:[14,46],TA:[13,37],NL:[13,39],AA:[12,43],CI:[8,31],SK:[7,41],IO:[7,38]},
+    'Nuclear': {PS:[43,41],NN:[27,44],DA:[25,46],ES:[23,38],PG:[22,40],EL:[21,55],GC:[20,42],MR:[20,22],SC:[19,45],SR:[19,52],FI:[18,40],DT:[18,34],ST:[18,38],NL:[16,27],SK:[14,39],AD:[13,39],TA:[11,37],IP:[9,51],AA:[9,38],IO:[8,43],CI:[8,35],LC:[7,30]},
+    'Low-carbon carriers': {PS:[50,28],SR:[36,17],PG:[30,26],SC:[29,54],LC:[24,37],GC:[24,46],IO:[21,13],ST:[20,47],MR:[19,48],EL:[18,53],IP:[17,40],FI:[17,32],SK:[17,31],DA:[16,32],TA:[15,30],NN:[14,19],AD:[13,25],ES:[12,46],DT:[11,24],AA:[10,49],NL:[6,50],CI:[5,63]},
+    'Grids, storage & system infrastructure': {PS:[29,22],MR:[24,36],SC:[24,46],EL:[23,51],SR:[22,39],FI:[20,32],IP:[20,44],AD:[19,31],DA:[17,42],IO:[15,37],PG:[14,60],LC:[13,24],NN:[13,13],AA:[12,44],ES:[12,37],ST:[12,53],GC:[12,32],SK:[9,54],NL:[8,33],DT:[7,41],TA:[7,38],CI:[5,26]},
+    'Industry & manufacturing': {PS:[42,34],SC:[29,39],GC:[28,29],SR:[25,38],NN:[24,30],AA:[23,44],MR:[22,37],EL:[20,52],IP:[20,47],CI:[19,42],NL:[19,36],AD:[18,41],DA:[18,48],ES:[18,52],LC:[18,33],PG:[17,45],FI:[16,41],DT:[15,34],TA:[14,35],SK:[12,44],IO:[10,49],ST:[9,47]},
+    'Buildings & built environment': {PS:[40,35],FI:[25,28],NN:[25,28],NL:[25,31],GC:[24,25],EL:[23,51],AD:[23,51],SR:[22,47],IP:[22,44],SC:[21,41],ES:[17,57],SK:[16,42],AA:[12,52],PG:[11,59],CI:[10,55],DT:[9,77],LC:[7,51],DA:[7,50],TA:[6,52],MR:[5,42],ST:[5,62],IO:[3,65]},
+    'Transport & mobility': {PS:[55,26],MR:[37,33],SR:[36,41],NN:[31,16],AD:[29,44],SC:[27,54],IP:[26,58],TA:[25,29],DA:[25,39],LC:[24,31],ES:[24,36],NL:[24,27],PG:[22,42],GC:[21,29],IO:[20,43],ST:[19,45],SK:[19,43],AA:[18,38],FI:[18,32],CI:[17,29],DT:[15,48],EL:[13,53]},
+    'Finance & investment': {PS:[38,30],SR:[23,31],SC:[21,45],GC:[21,34],EL:[20,53],DA:[20,40],MR:[17,34],IO:[17,27],IP:[16,49],SK:[16,28],PG:[16,56],NN:[15,21],ES:[13,46],AD:[11,42],TA:[10,26],AA:[10,47],FI:[10,49],ST:[9,54],LC:[8,31],NL:[7,37],DT:[5,49],CI:[3,24]},
+    'Technology, digital & data infrastructure': {PS:[79,11],SC:[36,14],IP:[34,47],LC:[32,10],MR:[31,33],DA:[30,62],ST:[25,61],IO:[24,43],SR:[20,20],AD:[13,40],TA:[12,7],FI:[12,13],EL:[9,60],SK:[8,30],PG:[7,50],NL:[7,62],GC:[7,75],AA:[6,46],NN:[5,36],DT:[5,28],ES:[4,48],CI:[3,39]},
+    'Government & regulation': {PS:[40,40],SR:[24,36],DA:[24,41],GC:[21,56],SC:[20,51],ES:[20,56],PG:[19,43],ST:[18,40],EL:[16,66],AA:[15,36],AD:[15,32],FI:[14,52],IO:[14,28],IP:[13,50],MR:[12,33],NL:[12,42],SK:[12,40],TA:[11,29],DT:[9,48],NN:[9,20],CI:[8,27],LC:[7,29]},
+    'Research, academia & knowledge institutions': {PS:[40,30],AD:[31,42],SC:[27,41],DA:[27,35],ES:[27,40],MR:[25,41],EL:[25,52],NL:[23,35],TA:[22,27],IP:[21,41],SR:[21,43],GC:[20,43],SK:[19,38],LC:[18,42],NN:[18,23],PG:[16,58],FI:[16,40],AA:[15,43],IO:[13,42],ST:[13,56],CI:[11,44],DT:[9,50]},
+    'Civil society, consumer & public interest organisations': {PS:[44,25],EL:[33,46],GC:[33,33],MR:[29,26],TA:[28,25],DT:[28,31],AA:[26,45],ES:[25,48],SC:[25,45],LC:[24,25],FI:[23,37],AD:[23,47],IP:[23,39],SR:[22,45],PG:[21,50],NL:[21,46],NN:[19,27],DA:[17,38],IO:[17,28],CI:[16,41],SK:[15,33],ST:[8,58]}
+  };
+  var REGIONS = ['Africa', 'Asia', 'Europe', 'Latin America & the Caribbean', 'Middle East & Gulf States', 'North America'];
+  var SECTORS = ['Fossil fuels', 'Renewables', 'Nuclear', 'Low-carbon carriers', 'Grids, storage & system infrastructure',
+    'Industry & manufacturing', 'Buildings & built environment', 'Transport & mobility', 'Finance & investment',
+    'Technology, digital & data infrastructure', 'Government & regulation', 'Research, academia & knowledge institutions',
+    'Civil society, consumer & public interest organisations'];
+  var VIEWS = {
+    ap: { idx: 1, label: 'an Action Priority', caption: 'Share of leaders rating each issue an Action Priority' },
+    cu: { idx: 0, label: 'a Critical Uncertainty', caption: 'Share of leaders rating each issue a Critical Uncertainty' }
+  };
+  var TOP = 10;    // how many issues to show
+  var MAX = 100;  // bars are drawn on a 0–100% scale
+
+  function dataFor(v, key) {
+    var d = DATA[key], i = VIEWS[v].idx;
+    return Object.keys(d).map(function (k) { return [ISSUES[k], d[k][i], DATA.Global[k][i]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, TOP);
+  }
+
+  var view = 'ap', key = 'Global';
+  var card = document.getElementById('card'), rowsEl = document.getElementById('rows');
+  var sel = document.getElementById('filter');
+  (function () {
+    var g = document.createElement('option'); g.value = 'Global'; g.textContent = 'Global (all respondents)'; sel.appendChild(g);
+    [['Regions', REGIONS], ['Sectors', SECTORS]].forEach(function (grp) {
+      var og = document.createElement('optgroup'); og.label = grp[0];
+      grp[1].forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+  })();
+
+  function where() {
+    if (key === 'Global') return 'globally';
+    if (REGIONS.indexOf(key) > -1) return 'in ' + key;
+    return 'among ' + key + ' respondents';
+  }
+
+
+  // Text box: conclusions from the 2027 report, plus the top issue for the current view.
+  function insightText(v, k, data) {
+    var isRegion = REGIONS.indexOf(k) > -1, isSector = SECTORS.indexOf(k) > -1;
+    if (k === 'Global') {
+      return v === 'ap'
+        ? ' is the top Action Priority (' + data[0][1] + '%), followed by Power Grids and Storage & Flexibility. Every sector backs electrification, but each leans hardest on a different lever.'
+        : ' is the top Critical Uncertainty for the second year running, and the most-chosen in all 13 sectors.';
+    }
+    var diff = data[0][1] - data[0][2], cmp = diff === 0 ? 'the same as globally' : Math.abs(diff) + ' points ' + (diff > 0 ? 'above' : 'below') + ' the global average';
+    var line = ' tops the list ' + where() + ': ' + data[0][1] + '% of leaders rate it ' + VIEWS[v].label + ', ' + cmp + '.';
+    if (isSector && v === 'cu') line += ' It is the most-chosen Critical Uncertainty in all 13 sectors.';
+    if (isSector && v === 'ap') line += ' Every sector backs electrification, but each leans hardest on a different lever.';
+    if (isRegion && v === 'ap') line += ' Globally, electrification is the Action Priority regions share most.';
+    return line;
+  }
+
+  function render() {
+    var V = VIEWS[view], data = dataFor(view, key);
+    card.classList.toggle('cu-view', view === 'cu');
+    document.getElementById('big').textContent = data[0][1] + '%';
+    var ins = document.getElementById('insight');
+    ins.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = data[0][0];
+    ins.appendChild(b);
+    ins.appendChild(document.createTextNode(insightText(view, key, data)));
+    document.getElementById('gkey').hidden = key === 'Global';
+    document.getElementById('basis').textContent = V.caption + ' (%). Top ' + TOP + ' of 22 issues.';
+
+    rowsEl.innerHTML = '';
+    var fills = [];
+    data.forEach(function (d, i) {
+      var row = document.createElement('div'); row.className = 'row' + (i === 0 ? ' top' : '');
+      row.innerHTML = '<span class="rank"></span><span class="name"></span><div class="rail"><div class="fill"></div><span class="gmark" hidden></span><span class="val"></span></div>';
+      row.querySelector('.rank').textContent = i + 1;
+      row.querySelector('.name').textContent = d[0];
+      var val = row.querySelector('.val'), gm = row.querySelector('.gmark'), showG = key !== 'Global';
+      val.textContent = d[1] + '%';
+      if (showG) {
+        var sm = document.createElement('small'); sm.textContent = 'global ' + d[2] + '%'; val.appendChild(sm);
+        gm.hidden = false; gm.title = 'Global average: ' + d[2] + '%';
+      }
+      val.style.left = '8px'; gm.style.left = '0%';
+      fills.push([row.querySelector('.fill'), val, d[1] / MAX * 100, gm, showG ? d[2] / MAX * 100 : 0]);
+      row.addEventListener('mouseenter', function () { rowsEl.classList.add('hovering'); row.classList.add('on'); });
+      row.addEventListener('mouseleave', function () { rowsEl.classList.remove('hovering'); row.classList.remove('on'); });
+      rowsEl.appendChild(row);
+    });
+    function grow() { fills.forEach(function (f) {
+      f[0].style.width = f[2] + '%'; f[3].style.left = f[4] + '%';
+      f[1].style.left = 'calc(' + Math.max(f[2], f[4]) + '% + 10px)';
+    }); }
+    requestAnimationFrame(function () { requestAnimationFrame(grow); });
+    setTimeout(grow, 120); // fallback if animation frames don't fire
+  }
+
+  sel.addEventListener('change', function () { key = sel.value; render(); });
+  document.querySelectorAll('.toggle button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      view = btn.dataset.v;
+      document.querySelectorAll('.toggle button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn); });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+<script>
+/* Pass mouse-wheel scrolling to the page this chart is embedded in (needs the small listener on the host page). */
+(function () {
+  if (window.parent === window) return;
+  window.addEventListener('wheel', function (e) {
+    window.parent.postMessage({ type: 'weim-wheel', dy: e.deltaY, dx: e.deltaX, mode: e.deltaMode }, '*');
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
