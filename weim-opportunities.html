@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where leaders see opportunity | World Energy Issues Monitor 2027</title>
+<link rel="stylesheet" href="https://use.typekit.net/gkl4jfh.css">
+<style>
+  :root { --navy:#002B3B; --sub:#5F6E78; --line:#DDE2E7; --off:#EEF1F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#fff; overflow:hidden; }
+  .wrap { font-family:freight-sans-pro,'Helvetica Neue',Arial,sans-serif; font-weight:500; color:var(--navy); max-width:1100px; margin:0 auto; padding:2px 2px 4px; }
+  .hint { font-size:13px; color:var(--sub); margin:0 0 8px; }
+
+  /* one bar = all opportunities named, split by imperative */
+  .bar { display:flex; gap:4px; }
+  .seg { appearance:none; border:0; font:inherit; text-align:left; cursor:pointer; color:#fff; background:var(--c);
+         min-height:84px; padding:10px 14px; border-radius:2px; position:relative; width:0; overflow:hidden;
+         transition:width 1s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+  .seg b { display:block; font-size:28px; font-weight:600; line-height:1; white-space:nowrap; }
+  .seg span { display:block; font-size:14px; font-weight:700; line-height:1.25; margin-top:6px; }
+  .seg:not(.act) { opacity:.45; }
+  .seg:hover { opacity:1; }
+  .seg:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
+  /* small pointer under the chosen category */
+  .seg.act::after { content:''; position:absolute; left:50%; bottom:-1px; margin-left:-8px; border:8px solid transparent; border-bottom-color:#fff; }
+
+  /* options for the chosen category */
+  .panel { margin-top:20px; }
+  .panel h3 { margin:0 0 4px; font-size:19px; font-weight:700; }
+  .panel .lead { margin:0 0 10px; font-size:14px; color:var(--sub); }
+  .opt { display:grid; grid-template-columns:minmax(200px,38%) 1fr; gap:16px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); }
+  .opt .nm { font-size:16px; font-weight:700; line-height:1.25; }
+  .opt .nm small { display:block; font-size:13px; font-weight:500; color:var(--sub); margin-top:2px; }
+  .ob { display:flex; align-items:center; gap:10px; }
+  .ob i { display:block; height:12px; border-radius:1px; background:var(--c); width:0; transition:width .7s cubic-bezier(.2,.7,.2,1); }
+  .ob em { font-style:normal; font-size:16px; font-weight:700; }
+
+  .src { font-size:12px; color:var(--sub); margin-top:10px; line-height:1.5; }
+
+  @media (max-width:760px) {
+    .seg { min-height:60px; padding:8px 9px; }
+    .panel .lead { display:none; }
+    .hint { font-size:12px; }
+    .seg b { font-size:20px; } .seg span { font-size:11px; }
+    .panel h3 { font-size:16px; }
+    .opt { grid-template-columns:1fr; gap:4px; padding:7px 0; }
+    .opt .nm { font-size:14px; } .opt .nm small { font-size:12px; }
+    .ob em { font-size:14px; }
+  }
+  @media (max-width:420px) { .seg span { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .seg, .ob i { transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="bar" id="bar" role="tablist" aria-label="Opportunities by leadership imperative"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+  <div class="src">Responses to an open question on the biggest energy opportunity in each respondent&rsquo;s country (3,669 answers) were grouped into themes using AI-assisted analysis and reviewed by the World Energy Council team. Percentages show how often each opportunity was mentioned. Source: World Energy Issues Monitor 2027.</div>
+</div>
+<script>
+(function () {
+  var I = [
+    { name:'Make the next energy system possible', v:55.7, c:'#ED7004', lead:'More than half of all opportunities named, led by building out clean power.',
+      opts:[['Build out clean power',35.6,'Solar (10.2%), other renewables (7.1%) and nuclear (6.4%)'],
+            ['Develop fuels & resources',11.5,'From gas and LNG (4.5%) to hydrogen and clean fuels (3.0%)'],
+            ['Fix rules, permits & skills',6.1,'Reforming policy and markets alone is named by 5.2%'],
+            ['Unlock capital & investment',1.5,''],
+            ['Use water, land & waste better',1.1,'']] },
+    { name:'Keep the whole system working', v:26.8, c:'#1290FF', lead:'A quarter of opportunities are about storage, flexibility, security and grids.',
+      opts:[['Scale storage, flexibility & security',17.5,'Scaling battery storage is the second most-named opportunity overall (7.7%)'],
+            ['Expand & connect grids',9.2,'']] },
+    { name:'Make the future work for everyone', v:17.4, c:'#002B3B', lead:'Fewer leaders see opportunity in demand, digital and access.',
+      opts:[['Activate demand & efficiency',8.1,'Compared with 35.6% for building out clean power'],
+            ['Harness digital & AI',7.6,'Mostly supplying data-centre demand (5.5%), plus AI and digital tools (2.1%)'],
+            ['Widen access & cut costs',1.8,'An Action Priority in five of six regions, yet under 2% of opportunities']] }
+  ];
+  var MAX = 36;
+  var bar = document.getElementById('bar'), panel = document.getElementById('panel');
+
+  bar.innerHTML = I.map(function (g, i) {
+    return '<button class="seg" role="tab" data-i="' + i + '" style="--c:' + g.c + '" aria-label="' + g.name + ', ' + g.v + '%"><b>' + g.v + '%</b><span>' + g.name + '</span></button>';
+  }).join('');
+  var segs = [].slice.call(bar.children);
+
+  function show(i) {
+    var g = I[i];
+    segs.forEach(function (s, j) { s.classList.toggle('act', i === j); s.setAttribute('aria-selected', i === j); });
+    panel.style.setProperty('--c', g.c);
+    panel.innerHTML = '<h3>' + g.name + ': ' + g.v + '%</h3><p class="lead">' + g.lead + '</p>' +
+      g.opts.map(function (o) {
+        return '<div class="opt"><div class="nm">' + o[0] + '<small>' + o[2] + '</small></div><div class="ob"><i data-w="' + (o[1] / MAX * 85) + '"></i><em>' + o[1] + '%</em></div></div>';
+      }).join('');
+    setTimeout(function () {
+      [].forEach.call(panel.querySelectorAll('.ob i'), function (el) { el.style.width = el.getAttribute('data-w') + '%'; });
+    }, 30);
+  }
+  segs.forEach(function (s, i) {
+    s.addEventListener('click', function () { show(i); });
+    s.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = (i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; show(n); segs[n].focus(); }
+    });
+  });
+  // reserve the height of the tallest category so the frame never jumps
+  function fixHeight() {
+    panel.style.minHeight = '';
+    var cur = +(segs.filter(function (x) { return x.classList.contains('act'); })[0] || segs[0]).getAttribute('data-i'), mx = 0;
+    for (var i = 0; i < I.length; i++) { show(i); mx = Math.max(mx, panel.offsetHeight); }
+    panel.style.minHeight = mx + 'px'; show(cur);
+  }
+  show(0); fixHeight();
+  window.addEventListener('resize', fixHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixHeight);
+
+  function grow() { segs.forEach(function (s, i) { s.style.width = I[i].v + '%'; }); }
+  var done = false; function go() { if (!done) { done = true; grow(); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { go(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(document.getElementById('wrap')); setTimeout(go, 5000);
+  } else { go(); }
+
+  if (window.parent !== window) window.addEventListener('wheel', function (e) {
+    window.parent.postMessage({ type: 'weim-wheel', dy: e.deltaY, dx: e.deltaX, mode: e.deltaMode }, '*');
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
