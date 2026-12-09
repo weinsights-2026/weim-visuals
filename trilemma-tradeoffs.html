@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five key trade-offs | World Energy Trilemma 2026</title>
+<link rel="stylesheet" href="https://use.typekit.net/gkl4jfh.css">
+<style>
+  :root { --navy:#002B3B; --sub:#55666F; --line:#E1E5E9; --sec:#EB9432; --eq:#236192; --sus:#0C892C; --soft:#FAFAFA; --blue:#1290FF; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#fff; overflow:hidden; }
+  .wrap { font-family:freight-sans-pro,'Source Sans 3','Helvetica Neue',Arial,sans-serif; font-weight:500; color:var(--navy); max-width:1140px; margin:0 auto; padding:2px 1px 2px; }
+
+  /* controls on top */
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { appearance:none; border:1px solid var(--blue); background:#fff; font:inherit; font-size:14px; font-weight:700; color:var(--blue); height:40px; padding:0 16px; border-radius:2px; cursor:pointer; }
+  .tab:hover { background:#EAF4FF; }
+  .tab.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .tab:focus-visible, .arw:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
+  .arrows { display:flex; gap:6px; flex:none; }
+  .arw { appearance:none; width:44px; height:40px; border:1px solid var(--blue); background:#fff; color:var(--blue); border-radius:2px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, color .2s; }
+  .arw svg { width:18px; height:18px; }
+  .arw:hover:not(:disabled) { background:var(--blue); color:#fff; }
+  .arw:disabled { opacity:.3; cursor:default; }
+  .count { display:none; }
+  .bar { display:none; }
+
+  /* subtle entrance when a trade-off comes into view */
+  .card .tri, .card .num, .card h3, .card .sub, .card .q, .card .cs-k, .card .case { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; }
+  .card.show .tri, .card.show .num, .card.show h3, .card.show .sub, .card.show .q, .card.show .cs-k, .card.show .case { opacity:1; transform:none; }
+  .card.show h3 { transition-delay:.05s; } .card.show .sub { transition-delay:.1s; } .card.show .q { transition-delay:.15s; }
+  .card.show .case:nth-child(1) { transition-delay:.12s; } .card.show .case:nth-child(2) { transition-delay:.19s; } .card.show .case:nth-child(3) { transition-delay:.26s; } .card.show .case:nth-child(4) { transition-delay:.33s; }
+  @media (prefers-reduced-motion:reduce) { .card * { transition:none !important; } }
+
+  /* track: one card at a time, swipeable */
+  .track { display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .card { flex:0 0 100%; scroll-snap-align:start; padding:0 1px; }
+  .in { display:grid; grid-template-columns:370px 1fr; gap:44px; align-items:start; padding:14px 0 0; height:var(--h, auto); background:#fff; }
+
+  .tri { display:block; width:100%; max-width:370px; margin:0 0 16px; }
+  .tri text { font-family:freight-sans-pro,'Source Sans 3',Arial,sans-serif; font-weight:700; font-size:11.5px; }
+  .num { font-size:15px; font-weight:700; color:var(--sec); margin:0 0 4px; }
+  h3 { margin:0; font-size:25px; line-height:1.2; font-weight:700; }
+  .sub { margin:8px 0 0; font-size:16px; line-height:1.35; color:var(--sec); font-weight:600; }
+  .q { margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:16.5px; line-height:1.5; color:var(--sub); }
+  .q b { display:block; font-size:16px; font-weight:700; color:var(--navy); margin-bottom:2px; }
+
+  .cs-k { font-size:16px; font-weight:700; color:var(--navy); margin:0 0 12px; }
+  .cases { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .case { background:var(--soft); border-radius:4px; padding:18px 20px 20px; }
+  .case .r { font-size:14px; font-weight:700; color:var(--sec); }
+  .case h4 { margin:6px 0 6px; font-size:19px; font-weight:700; line-height:1.2; }
+  .case p { margin:0; font-size:15.5px; line-height:1.45; }
+  .case em { display:block; margin-top:8px; font-size:14.5px; line-height:1.4; color:var(--sub); }
+
+  @media (min-width:761px) {
+    .in { align-items:stretch; }
+    .in > div { display:flex; flex-direction:column; }
+    .q { margin-top:auto; }
+    .sub { margin-bottom:18px; }
+    .cases { grid-auto-rows:1fr; gap:16px; flex:1; }
+    .case { padding:24px 24px 26px; }
+    .case h4 { font-size:20px; margin:6px 0 8px; }
+    .case p { font-size:17px; line-height:1.5; }
+    .case em { font-size:15.5px; margin-top:10px; }
+    .cs-k { margin-bottom:14px; }
+  }
+  @media (max-width:980px) and (min-width:761px) {
+    .in { grid-template-columns:260px 1fr; gap:28px; }
+    h3 { font-size:22px; } .q { font-size:15px; } .case p { font-size:14.5px; } .case em { font-size:13.5px; }
+    .case { padding:14px 16px 16px; }
+  }
+  @media (max-width:760px) {
+    .nav { margin-bottom:6px; display:grid; grid-template-columns:44px 1fr 44px; }
+    .tabs { display:none; }
+    .arrows { display:contents; }
+    #prev { grid-column:1; grid-row:1; } #next { grid-column:3; grid-row:1; }
+    .count { display:block; grid-column:2; grid-row:1; text-align:center; font-size:17px; font-weight:700; color:var(--navy); }
+    .count b { color:var(--blue); }
+    .bar { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:0 0 4px; }
+    .bar button { appearance:none; border:0; padding:8px 0; background:none; cursor:pointer; }
+    .bar button i { display:block; height:4px; border-radius:2px; background:#D5E9FF; transition:background .3s; }
+    .bar button.on i { background:var(--blue); }
+    .in { grid-template-columns:1fr; gap:12px; padding:10px 0 0; align-content:start; }
+    .tri { max-width:210px; margin:0 auto 2px; } .num { display:none; }
+    h3 { font-size:19px; } .sub { font-size:14px; margin-top:5px; } .q { font-size:14px; line-height:1.4; margin-top:8px; padding-top:8px; } .cs-k { margin-bottom:8px; font-size:15px; } .q b { font-size:15px; }
+    .cases { gap:8px; }
+    .case { padding:10px 11px 12px; } .case .r { font-size:12.5px; } .case h4 { font-size:15px; margin:3px 0 4px; } .case p { font-size:12.5px; line-height:1.32; }
+    .case em { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div class="tabs" id="dots" role="tablist" aria-label="Choose a trade-off"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="arrows"><button class="arw" id="prev" aria-label="Previous trade-off"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button class="arw" id="next" aria-label="Next trade-off"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="track" id="track" aria-roledescription="carousel" aria-label="Five key trade-offs world energy leaders are now facing"></div>
+</div>
+<script>
+(function () {
+  // Content from the World Energy Trilemma Report 2026, Chapter 2 (pp. 17-21).
+  var T = [
+    { n:1, dims:['sec','eq'], title:'Investing in tomorrow’s system vs. managing today’s costs',
+      sub:'A financing-and-sequencing trade-off, not a technology one',
+      q:'At what point does deferring investment cost more than building it – and who would need to be in the room to make that call?',
+      cases:[
+        { r:'Europe | Poland', t:'Coal retirement', s:'Coal phaseout is outpacing grid and storage readiness', c:'Grid readiness sets the pace: the constraint is capacity to build, not ambition' },
+        { r:'MEGS | Saudi Arabia', t:'Hybrid energy mix', s:'50% renewables by 2030 needs storage beyond four hours; gas stays the complement', c:'Extending storage duration is the next frontier' },
+        { r:'Asia | Australia', t:'Gas bridge vs. renewables', s:'Transmission is the binding constraint on both gas and renewables', c:'Planning timelines slow both routes' },
+        { r:'Europe | Romania', t:'Virtual power plants', s:'Aggregators pool distributed generation, storage and flexible demand', c:'Regulatory design decides who benefits' } ] },
+    { n:2, dims:['sec','sus'], title:'Redesigning markets vs. living with current market realities',
+      sub:'Policy decisions and financial consequences',
+      q:'Where have market rules already been redesigned successfully – and what made that politically possible?',
+      cases:[
+        { r:'Asia | China', t:'Administered tariff stability', s:'Residential tariffs held stable for 20 years by design, while provincial markets unify by 2030–2035', c:'Reform is sequenced to avoid consumer price shocks' },
+        { r:'Africa', t:'Mission 300', s:'Connecting 300 million people by 2030 needs subsidies: those to be connected cannot pay', c:'Fiscal reform is the precondition for finance' },
+        { r:'LAC | Brazil', t:'Distributed solar lock-in', s:'Net metering is moving to partial grid cost recovery, but 47 GW is grandfathered until 2045', c:'Confronting the lock-in is a governance challenge' },
+        { r:'Africa | Nigeria', t:'Cost-reflective tariff reform', s:'Below-cost tariffs bankrupt the utilities the poor depend on', c:'Capacity to sequence pricing and protection is the binding constraint' } ] },
+    { n:3, dims:['sec','eq'], title:'National competitiveness vs. cross-border interdependence',
+      sub:'A dependence question – on whom, for what, at what price',
+      q:'Which dependencies can we live with, and which are worth paying a premium to avoid?',
+      cases:[
+        { r:'Asia | China', t:'Manufacturing depth as energy security', s:'Turned a resource problem into a manufacturing-capacity problem, and won on capacity and exports', c:'Domestic production is growing across solar, wind, batteries and grid equipment' },
+        { r:'Europe | EU', t:'Between two manufacturing superpowers', s:'Losing investment to US subsidies and cost-competitiveness to Chinese manufacturing', c:'Coherence must fit diverse national starting points' },
+        { r:'LAC', t:'Critical minerals', s:'40% of global copper and lithium reserves, an asset only with durable investment and processing', c:'Institutional strength turns reserves into an industrial position' },
+        { r:'LAC | Argentina', t:'Vaca Muerta and regional gas', s:'A major gas reserve could buffer hydro variability across the region', c:'Political volatility is the binding constraint' } ] },
+    { n:4, dims:['sus','eq'], title:'Speed of transitions vs. social legitimacy',
+      sub:'Trust is the pacing factor',
+      q:'What should be included in project design to earn social legitimacy?',
+      cases:[
+        { r:'Asia | Japan', t:'Nuclear restart legitimacy', s:'Restart became possible as safety reviews, affordability, security and demand converged', c:'Legitimacy moved slowly, and only when pressures aligned' },
+        { r:'Europe | Poland', t:'Coal phase-out', s:'A hybrid pathway where grid readiness and social acceptance set the speed, not ambition', c:'Move no faster than grid and coal regions can jointly bear' },
+        { r:'MEGS | Lebanon', t:'Private solar', s:'1.2 GW built without the state created a two-tier energy system', c:'Regulation must prevent cost-shifting to non-solar customers' },
+        { r:'LAC | Colombia', t:'Community blockage', s:'Medellín’s EPM earns social licence through shared-benefit design from the outset', c:'Social licence must be designed in, not recovered later' } ] },
+    { n:5, dims:['sec','eq','sus'], title:'The institutions we need vs. the institutions we have',
+      sub:'The trade-off that determines whether the other four can be governed at all',
+      q:'What new cross-sectoral architectures do we need, and how can they be built?',
+      cases:[
+        { r:'Africa | Uganda', t:'Nascent regulatory capacity', s:'Transmission lags generation and private participation is newly opened', c:'Pace market opening to the regulatory capacity in place' },
+        { r:'Asia | Australia', t:'State vs. federal split', s:'Energy policy split across jurisdictions creates planning incoherence', c:'Disruptions will force decisions people do not want to make' },
+        { r:'Europe | EU', t:'Coherence vs. national sovereignty', s:'Stable investment signals, but limits on national technology choices such as nuclear', c:'Finland’s technology-neutral policy is an enabling innovation' },
+        { r:'MEGS | Saudi Arabia', t:'Supreme Committee model', s:'Cross-sectoral integration at head-of-government level', c:'Sovereign authority enables it; the democratic equivalent is the open question' } ] }
+  ];
+
+  var COL = { sec:'#EB9432', eq:'#236192', sus:'#0C892C' }, GREY = '#D9DEE2';
+  // triangle geometry (matches the Council's framework triangle)
+  var P = { T:[100,10.65], BL:[8,170], BR:[192,170], C:[100,116.88], IT:[100,63.77], IL:[54,143.44], IR:[146,143.44] }; // equilateral; inner triangle = spoke midpoints
+  var SEG = [ ['T','BL','sec','sus'], ['T','BR','sec','eq'], ['BL','BR','sus','eq'], ['T','C','sec','sec'], ['C','BL','sus','sus'], ['C','BR','eq','eq'],
+              ['IT','IL','sec','sus'], ['IT','IR','sec','eq'], ['IL','IR','sus','eq'] ];
+  function tri(dims, id) {
+    var on = function (d) { return dims.indexOf(d) > -1; }, defs = '', lines = '', top = '';
+    SEG.forEach(function (s, i) {
+      var a = P[s[0]], b = P[s[1]], active = on(s[2]) && on(s[3]), stroke = GREY;
+      if (active) {
+        if (s[2] === s[3]) stroke = COL[s[2]];
+        else { var g = id + 'g' + i; defs += '<linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"><stop offset="0" stop-color="' + COL[s[2]] + '"/><stop offset="1" stop-color="' + COL[s[3]] + '"/></linearGradient>'; stroke = 'url(#' + g + ')'; }
+      }
+      var ln = '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round"/>';
+      if (active) top += ln; else lines += ln; // grey first, coloured lines always on top
+    });
+    function icon(d, x, y, label, lx, ly, anchor) {
+      var c = on(d) ? COL[d] : '#C3CAD0', img = 'glyph-' + { sec:'security', eq:'equity', sus:'sustainability' }[d] + '.png';
+      return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + c + '"/>' + (img ? '<image href="' + img + '" x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22"/>' : '') +
+        label.map(function (l, k) { return '<text x="' + lx + '" y="' + (ly + k * 11) + '" text-anchor="' + anchor + '" fill="' + c + '">' + l + '</text>'; }).join('');
+    }
+    return '<svg class="tri" viewBox="-44 -30 288 240" role="img" aria-label="Trilemma dimensions in tension: ' + dims.map(function (d) { return { sec:'energy security', eq:'energy equity', sus:'environmental sustainability' }[d]; }).join(', ') + '"><defs>' + defs + '</defs>' + lines + top +
+      icon('sec', 100, 10.65, ['Energy security'], 100, -9, 'middle') +
+      icon('sus', 8, 170, ['Environmental', 'sustainability'], 8, 194, 'middle') +
+      icon('eq', 192, 170, ['Energy equity'], 192, 194, 'middle') + '</svg>';
+  }
+  var esc = function (s) { return s.replace(/&/g, '&amp;'); };
+
+  var track = document.getElementById('track'), dots = document.getElementById('dots');
+  track.innerHTML = T.map(function (t, i) {
+    var cases = t.cases.map(function (c) {
+      return '<div class="case"><div class="r">' + esc(c.r) + '</div><h4>' + esc(c.t) + '</h4><p>' + esc(c.s) + '</p><em>' + esc(c.c) + '</em></div>';
+    }).join('');
+    return '<section class="card" role="group" aria-roledescription="slide" aria-label="Trade-off ' + t.n + ' of 5"><div class="in">' +
+      '<div>' + tri(t.dims, 't' + i) + '<p class="num">Trade-off ' + t.n + ' of 5</p><h3>' + esc(t.title) + '</h3>' + (t.sub ? '<p class="sub">' + esc(t.sub) + '</p>' : '') +
+      '<p class="q"><b>Leadership question</b>' + esc(t.q) + '</p></div>' +
+      '<div><div class="cs-k">Case studies</div><div class="cases">' + cases + '</div></div></div></section>';
+  }).join('');
+  dots.innerHTML = T.map(function (t, i) { return '<button class="tab" role="tab" data-i="' + i + '" aria-label="Go to trade-off ' + t.n + '"><span>Trade-off </span>' + t.n + '</button>'; }).join('');
+
+  var bar = document.getElementById('bar'), count = document.getElementById('count'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  bar.innerHTML = T.map(function (t, i) { return '<button data-i="' + i + '" aria-label="Go to trade-off ' + t.n + '"><i></i></button>'; }).join('');
+  var cards = [].slice.call(track.children), cur = -1;
+  function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); mark(i); }
+  function mark(i) {
+    if (i === cur) return; cur = i;
+    [].forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', j === i); });
+    [].forEach.call(bar.children, function (d, j) { d.classList.toggle('on', j <= i); });
+    cards.forEach(function (c, j) { c.classList.toggle('show', j === i); });
+    count.innerHTML = 'Trade-off <b>' + (i + 1) + '</b> of ' + cards.length;
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  }
+  [].forEach.call(dots.children, function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+  [].forEach.call(bar.children, function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  // swipe: update when the track settles on a card
+  var st; track.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 80); }, { passive: true });
+
+  // every card the same height (the tallest one), so the frame never jumps
+  function even() {
+    cards.forEach(function (c) { c.firstChild.style.setProperty('--h', 'auto'); });
+    var m = Math.max.apply(null, cards.map(function (c) { return c.firstChild.offsetHeight; }));
+    var nav = document.querySelector('.nav'), avail = window.innerHeight - nav.offsetHeight - parseFloat(getComputedStyle(nav).marginBottom) - bar.offsetHeight - 10;
+    if (avail > m && avail - m < 200) m = avail; // fill the iframe so there is no gap under the frame
+    cards.forEach(function (c) { c.firstChild.style.setProperty('--h', m + 'px'); });
+  }
+  even(); window.addEventListener('resize', function () { even(); track.scrollLeft = cards[cur].offsetLeft - track.offsetLeft; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
+  mark(0);
+})();
+</script>
+</body>
+</html>
