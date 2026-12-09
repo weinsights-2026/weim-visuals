@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five key trade-offs | World Energy Trilemma 2026</title>
+<link rel="stylesheet" href="https://use.typekit.net/gkl4jfh.css">
+<style>
+  :root { --navy:#002B3B; --sub:#55666F; --line:#E1E5E9; --sec:#EB9432; --eq:#236192; --sus:#0C892C; --soft:#F5F6F8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#fff; overflow:hidden; }
+  .wrap { font-family:freight-sans-pro,'Source Sans 3','Helvetica Neue',Arial,sans-serif; font-weight:500; color:var(--navy); max-width:1140px; margin:0 auto; padding:2px 2px 6px; }
+  .disp { font-family:freight-sans-pro,'Source Sans 3','Helvetica Neue',Arial,sans-serif; }
+
+  /* track: one card at a time, swipeable */
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .card { flex:0 0 100%; scroll-snap-align:start; padding:0 1px; }
+  .in { display:grid; grid-template-columns:360px 1fr; gap:44px; border:1px solid var(--line); border-radius:4px; padding:34px 38px; height:var(--h, auto); background:#fff; }
+
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--sec); background:#FDF0E2; padding:6px 12px; border-radius:2px; }
+  .tri { display:block; width:100%; max-width:330px; margin:16px 0 12px; }
+  .tri text { font-family:freight-sans-pro,'Source Sans 3',Arial,sans-serif; font-weight:700; font-size:10px; letter-spacing:.5px; text-transform:uppercase; }
+  h3 { margin:0; font-size:25px; line-height:1.2; font-weight:700; }
+  .sub { margin:8px 0 0; font-size:16px; color:var(--sec); font-weight:600; }
+  .q { margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:17px; line-height:1.5; color:var(--sub); }
+  .q b { display:block; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--navy); margin-bottom:4px; }
+
+  .cs-k { font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:var(--sub); margin:2px 0 12px; }
+  .cases { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .case { background:var(--soft); border-radius:4px; padding:16px 18px 18px; }
+  .case .r { font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--sec); }
+  .case h4 { margin:8px 0 6px; font-size:16px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; line-height:1.25; }
+  .case p { margin:0; font-size:15px; line-height:1.45; }
+  .case em { display:block; margin-top:8px; font-size:14px; line-height:1.4; color:var(--sub); }
+  .case.todo { background:#fff; border:1px dashed #C9D1D8; color:#8A979E; display:flex; align-items:center; justify-content:center; min-height:120px; font-size:14px; text-align:center; }
+
+  /* controls */
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-top:16px; gap:12px; }
+  .dots { display:flex; gap:8px; flex-wrap:wrap; }
+  .dot { appearance:none; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; font-weight:700; color:var(--sub); padding:7px 12px; border-radius:2px; cursor:pointer; }
+  .dot.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .arrows { display:flex; gap:8px; }
+  .arw { appearance:none; width:44px; height:44px; border-radius:2px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .arw:hover:not(:disabled) { border-color:var(--navy); }
+  .arw:disabled { opacity:.35; cursor:default; }
+  .dot:focus-visible, .arw:focus-visible { outline:2px solid var(--sec); outline-offset:2px; }
+
+  @media (min-width:861px) {
+    .in { padding:40px 44px; grid-template-columns:380px 1fr; align-items:center; align-content:center; }
+    .tri { max-width:380px; margin:18px 0 16px; }
+    h3 { font-size:28px; }
+    .sub { font-size:17px; }
+    .q { font-size:18px; }
+    .cs-k { margin-bottom:14px; }
+    .cases { gap:16px; }
+    .case { padding:22px 22px 24px; }
+    .case h4 { font-size:17px; margin:10px 0 8px; }
+    .case p { font-size:16.5px; line-height:1.5; }
+    .case em { font-size:15px; margin-top:10px; }
+    .case.todo { min-height:170px; }
+  }
+  @media (max-width:860px) {
+    .in { grid-template-columns:1fr; gap:18px; padding:22px 20px; align-content:center; }
+    .tri { max-width:190px; margin:10px auto 6px; }
+    .case em { display:none; }
+    .q { margin-top:12px; padding-top:10px; }
+    h3 { font-size:21px; } .sub { font-size:15px; } .q { font-size:15px; }
+    .cases { grid-template-columns:1fr 1fr; gap:8px; }
+    .case { padding:10px 11px 12px; } .case .r { font-size:10.5px; letter-spacing:.6px; } .case h4 { font-size:12.5px; margin:5px 0 4px; } .case p { font-size:13px; line-height:1.35; } .case em { font-size:13px; }
+    .case.todo { min-height:70px; font-size:12px; }
+    .dot { padding:6px 9px; font-size:12px; }
+    .dot span { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="track" id="track" aria-roledescription="carousel" aria-label="Five key trade-offs world energy leaders are now facing"></div>
+  <div class="nav">
+    <div class="dots" id="dots"></div>
+    <div class="arrows"><button class="arw" id="prev" aria-label="Previous trade-off">&larr;</button><button class="arw" id="next" aria-label="Next trade-off">&rarr;</button></div>
+  </div>
+</div>
+<script>
+(function () {
+  // Content from the World Energy Trilemma 2026 deck (slides 4-5). Add case studies for trade-offs 2-5 when available.
+  var T = [
+    { n:1, dims:['sec','eq'], title:'Investing in tomorrow’s system vs. managing today’s costs',
+      sub:'A financing-and-sequencing trade-off, not a technology one',
+      q:'At what point does deferring investment cost more than building it – and who needs to be in the room to make that call?',
+      cases:[
+        { r:'Europe | Poland', t:'Coal retirement', s:'Coal phaseout is outpacing grid and storage readiness', c:'Grid readiness sets the pace: the constraint is capacity to build, not ambition' },
+        { r:'MEGS | Saudi Arabia', t:'Hybrid energy mix', s:'50% renewables by 2030 needs storage beyond four hours; gas stays the complement', c:'Extending storage duration is the next frontier' },
+        { r:'Asia | Australia', t:'Gas bridge vs. renewables', s:'Transmission is the binding constraint on both gas and renewables', c:'Planning timelines slow both routes' },
+        { r:'Europe | Romania', t:'Virtual power plants', s:'Aggregators pool distributed generation, storage and flexible demand', c:'Regulatory design decides who benefits' } ] },
+    { n:2, dims:['sec','sus'], title:'Redesigning markets vs. living with current market realities', sub:'',
+      q:'Where have market rules already been redesigned successfully – and what made that politically possible?', cases:[] },
+    { n:3, dims:['sec','eq'], title:'National competitiveness vs. cross border interdependence', sub:'',
+      q:'Which dependencies can we live with, and which are worth paying a premium to avoid?', cases:[] },
+    { n:4, dims:['sec','eq','sus'], title:'Speed of transitions vs. social legitimacy', sub:'',
+      q:'What should be included in project design to earn social legitimacy?', cases:[] },
+    { n:5, dims:['sec','eq','sus'], title:'The institutions we need vs. the institutions we have', sub:'',
+      q:'What new cross-sectoral architectures do we need, and how can they be built?', cases:[] }
+  ];
+
+  var COL = { sec:'#EB9432', eq:'#236192', sus:'#0C892C' }, GREY = '#D9DEE2';
+  // triangle geometry (matches the Council's framework triangle)
+  var P = { T:[100,14], BL:[8,170], BR:[192,170], C:[100,116], IT:[100,64], IL:[56,140], IR:[144,140] };
+  var SEG = [ ['T','BL','sec','sus'], ['T','BR','sec','eq'], ['BL','BR','sus','eq'], ['T','C','sec','sec'], ['C','BL','sus','sus'], ['C','BR','eq','eq'],
+              ['IT','IL','sec','sus'], ['IT','IR','sec','eq'], ['IL','IR','sus','eq'] ];
+  function tri(dims, id) {
+    var on = function (d) { return dims.indexOf(d) > -1; }, defs = '', lines = '';
+    SEG.forEach(function (s, i) {
+      var a = P[s[0]], b = P[s[1]], active = on(s[2]) && on(s[3]), stroke = GREY;
+      if (active) {
+        if (s[2] === s[3]) stroke = COL[s[2]];
+        else { var g = id + 'g' + i; defs += '<linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"><stop offset="0" stop-color="' + COL[s[2]] + '"/><stop offset="1" stop-color="' + COL[s[3]] + '"/></linearGradient>'; stroke = 'url(#' + g + ')'; }
+      }
+      lines += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round"/>';
+    });
+    function icon(d, x, y, label, lx, ly, anchor) {
+      var c = on(d) ? COL[d] : '#C3CAD0', img = on(d) ? 'icon-' + { sec:'security', eq:'equity', sus:'sustainability' }[d] + '.png' : '';
+      return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + c + '"/>' + (img ? '<image href="' + img + '" x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22"/>' : '') +
+        label.map(function (l, k) { return '<text x="' + lx + '" y="' + (ly + k * 11) + '" text-anchor="' + anchor + '" fill="' + c + '">' + l + '</text>'; }).join('');
+    }
+    return '<svg class="tri" viewBox="-44 -30 288 240" role="img" aria-label="Trilemma dimensions in tension: ' + dims.map(function (d) { return { sec:'energy security', eq:'energy equity', sus:'environmental sustainability' }[d]; }).join(', ') + '"><defs>' + defs + '</defs>' + lines +
+      icon('sec', 100, 12, ['Energy security'], 100, -8, 'middle') +
+      icon('sus', 8, 170, ['Environmental', 'sustainability'], 8, 194, 'middle') +
+      icon('eq', 192, 170, ['Energy equity'], 192, 194, 'middle') + '</svg>';
+  }
+  var esc = function (s) { return s.replace(/&/g, '&amp;'); };
+
+  var track = document.getElementById('track'), dots = document.getElementById('dots');
+  track.innerHTML = T.map(function (t, i) {
+    var cases = t.cases.length ? t.cases.map(function (c) {
+      return '<div class="case"><div class="r">' + esc(c.r) + '</div><h4>' + esc(c.t) + '</h4><p>' + esc(c.s) + '</p><em>' + esc(c.c) + '</em></div>';
+    }).join('') : [1, 2, 3, 4].map(function () { return '<div class="case todo">Case study to be added</div>'; }).join('');
+    return '<section class="card" role="group" aria-roledescription="slide" aria-label="Trade-off ' + t.n + ' of 5"><div class="in">' +
+      '<div><span class="tag">Trade-off ' + t.n + '</span>' + tri(t.dims, 't' + i) + '<h3 class="disp">' + esc(t.title) + '</h3>' + (t.sub ? '<p class="sub">' + esc(t.sub) + '</p>' : '') +
+      '<p class="q"><b>Leadership question</b>' + esc(t.q) + '</p></div>' +
+      '<div><div class="cs-k">Case studies</div><div class="cases">' + cases + '</div></div></div></section>';
+  }).join('');
+  dots.innerHTML = T.map(function (t, i) { return '<button class="dot" data-i="' + i + '" aria-label="Go to trade-off ' + t.n + '"><span>Trade-off </span>' + t.n + '</button>'; }).join('');
+
+  var cards = [].slice.call(track.children), cur = 0, prev = document.getElementById('prev'), next = document.getElementById('next');
+  function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); }
+  function mark(i) {
+    cur = i; [].forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === i); d.setAttribute('aria-current', j === i); });
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  }
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  [].forEach.call(dots.children, function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+  track.addEventListener('scroll', function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) mark(i); }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+  // every card the same height, so the frame never jumps
+  function even() {
+    cards.forEach(function (c) { c.firstChild.style.setProperty('--h', 'auto'); });
+    var m = Math.max.apply(null, cards.map(function (c) { return c.firstChild.offsetHeight; }));
+    // fill the frame: cards stretch to the frame height so there is no empty band underneath
+    var avail = window.innerHeight - document.querySelector('.nav').offsetHeight - 16 - 8;
+    m = Math.max(m, avail);
+    cards.forEach(function (c) { c.firstChild.style.setProperty('--h', m + 'px'); });
+  }
+  even(); window.addEventListener('resize', even);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
+  mark(0);
+})();
+</script>
+</body>
+</html>
