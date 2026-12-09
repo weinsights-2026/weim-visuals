@@ -13,9 +13,15 @@
           max-width:1140px; margin:0 auto; padding:8px 4px; min-height:100%; display:grid; grid-template-columns:44% 1fr; column-gap:56px; row-gap:26px; align-items:center; align-content:center; }
   .defs { grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; border-top:1px solid var(--line); padding-top:22px; }
 
-  /* triangle: one SVG, so everything stays aligned at any size */
-  .tri { display:block; width:100%; max-width:440px; height:auto; margin:0 auto; }
-  .tri text { font-family:freight-sans-pro,'Source Sans 3',Arial,sans-serif; font-weight:700; font-size:16px; letter-spacing:1.6px; text-transform:uppercase; text-anchor:middle; }
+  /* triangle with labelled corners */
+  .tri { position:relative; width:100%; max-width:400px; aspect-ratio:1 / 0.98; margin:0 auto; }
+  .tri .lines { position:absolute; left:12%; top:15%; width:76%; }
+  .v { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; transform:translateX(-50%); }
+  .v img { width:52px; height:52px; display:block; }
+  .v b { font-size:14px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; line-height:1.2; margin-top:8px; }
+  .v.top { left:50%; top:0; flex-direction:column-reverse; } .v.top b { margin:0 0 8px; }
+  .v.bl { left:12%; top:71%; } .v.br { left:88%; top:71%; }
+  .v.top img { margin-bottom:-6px; }
 
   .k { font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--sec); }
   h2 { margin:6px 0 0; font-size:32px; line-height:1.15; font-weight:700; }
@@ -28,8 +34,8 @@
   @media (max-width:1000px) and (min-width:761px) { .d p { font-size:15px; } .d h3 { font-size:17px; } }
   @media (max-width:760px) {
     .wrap { grid-template-columns:1fr; gap:10px; padding:4px 2px; align-content:center; }
-    .tri { max-width:290px; }
-    .tri text { font-size:23px; letter-spacing:1px; }
+    .tri { max-width:220px; }
+    .v img { width:40px; height:40px; } .v b { font-size:11.5px; letter-spacing:.8px; }
     h2 { font-size:23px; } .lead { font-size:14.5px; margin-top:8px; }
     .defs { grid-template-columns:1fr; gap:0; padding-top:0; border-top:0; }
     .d { grid-template-columns:1fr; gap:0; padding:10px 0; border-top:1px solid var(--line); }
@@ -41,15 +47,12 @@
 </head>
 <body>
 <div class="wrap">
-  <svg class="tri" viewBox="0 0 560 500" role="img" aria-label="The World Energy Trilemma triangle: energy security at the top, environmental sustainability at the bottom left and energy equity at the bottom right">
-    <image href="trilemma-triangle-lines.png" x="80" y="72" width="400" height="342.1"/>
-    <image href="icon-security.png" x="251.8" y="48.4" width="56" height="56"/>
-    <image href="icon-sustainability.png" x="58.9" y="381.4" width="56" height="56"/>
-    <image href="icon-equity.png" x="444.4" y="381.4" width="56" height="56"/>
-    <text x="279.8" y="20.4" fill="#EB9432">Energy</text><text x="279.8" y="39.4" fill="#EB9432">security</text>
-    <text x="86.9" y="461.4" fill="#0C892C">Environmental</text><text x="86.9" y="480.4" fill="#0C892C">sustainability</text>
-    <text x="472.4" y="461.4" fill="#236192">Energy</text><text x="472.4" y="480.4" fill="#236192">equity</text>
-  </svg>
+  <div class="tri" role="img" aria-label="The World Energy Trilemma triangle: energy security at the top, environmental sustainability at the bottom left and energy equity at the bottom right">
+    <img class="lines" src="trilemma-triangle-lines.png" alt="">
+    <div class="v top"><img src="icon-security.png" alt=""><b style="color:#EB9432">Energy<br>security</b></div>
+    <div class="v bl"><img src="icon-sustainability.png" alt=""><b style="color:#0C892C">Environmental<br>sustainability</b></div>
+    <div class="v br"><img src="icon-equity.png" alt=""><b style="color:#236192">Energy<br>equity</b></div>
+  </div>
   <div class="txt">
     <div class="k">World Energy Trilemma 2026</div>
     <h2>World Energy Trilemma Framework</h2>
