@@ -113,6 +113,26 @@
     h3 { font-size:24px; } .sub, .q, .q b, .cs-k { font-size:16px; }
     .case { padding:16px 16px 18px; } .case .r { font-size:14px; } .case h4 { font-size:17px; } .case p { font-size:14.5px; }
   }
+
+  /* trilemma implications */
+  .imp-w { grid-column:1 / -1; }
+  .imps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .imp { display:flex; gap:12px; align-items:flex-start; border-radius:4px; padding:14px 16px 16px; }
+  .imp.sec { background:#FDF3E8; } .imp.eq { background:#EBF1F6; } .imp.sus { background:#E9F4EC; }
+  .imp .ic { flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .imp.sec .ic { background:var(--sec); } .imp.eq .ic { background:var(--eq); } .imp.sus .ic { background:var(--sus); }
+  .imp .ic img { width:30px; height:30px; display:block; }
+  .imp b { display:block; font-size:14px; font-weight:700; margin:4px 0 4px; }
+  .imp.sec b { color:#C25A06; } .imp.eq b { color:var(--eq); } .imp.sus b { color:var(--sus); }
+  .imp p { margin:0; font-size:14px; line-height:1.4; color:var(--navy); }
+  .card .imp { opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; }
+  .card.show .imp { opacity:1; transform:none; }
+  .card.show .imp:nth-child(1) { transition-delay:.4s; } .card.show .imp:nth-child(2) { transition-delay:.47s; } .card.show .imp:nth-child(3) { transition-delay:.54s; }
+  @media (max-width:700px) {
+    .imps { grid-template-columns:1fr; gap:8px; }
+    .imp { padding:10px 12px; gap:10px; } .imp .ic, .imp .ic img { width:26px; height:26px; }
+    .imp b { display:none; } .imp p { font-size:13px; line-height:1.35; padding-top:2px; }
+  }
 </style>
 </head>
 <body>
@@ -129,7 +149,7 @@
 (function () {
   // Content from the World Energy Trilemma Report 2026, Chapter 2 (pp. 17-21).
   var T = [
-    { n:1, dims:['sec','eq'], title:'Investing in tomorrow’s system vs. managing today’s costs',
+    { n:1, imp:["Deferred grid investment creates supply gaps and instability as coal retires and renewables grow.", "Consumers bear the cost of both options – higher bills now, or higher transition costs later.", "Grid readiness is the binding constraint on renewable deployment."], dims:['sec','eq'], title:'Investing in tomorrow’s system vs. managing today’s costs',
       sub:'A financing-and-sequencing trade-off, not a technology one',
       q:'At what point does deferring investment cost more than building it – and who would need to be in the room to make that call?',
       cases:[
@@ -137,7 +157,7 @@
         { r:'MEGS | Saudi Arabia', t:'Hybrid energy mix', s:'50% renewables by 2030 needs storage beyond four hours; gas stays the complement', c:'Extending storage duration is the next frontier' },
         { r:'Asia | Australia', t:'Gas bridge vs. renewables', s:'Transmission is the binding constraint on both gas and renewables', c:'Planning timelines slow both routes' },
         { r:'Europe | Romania', t:'Virtual power plants', s:'Aggregators pool distributed generation, storage and flexible demand', c:'Regulatory design decides who benefits' } ] },
-    { n:2, dims:['sec','sus'], title:'Redesigning markets vs. living with current market realities',
+    { n:2, imp:["Long investment cycles need signals beyond current pricing horizons; without reform, reliability degrades as demand grows.", "Who bears the cost of electricity price reform determines whether low-income consumers are protected or penalised.", "Private capital does not flow without long-term regulatory certainty; political volatility is a sustainability risk."], dims:['sec','sus'], title:'Redesigning markets vs. living with current market realities',
       sub:'Policy decisions and financial consequences',
       q:'Where have market rules already been redesigned successfully – and what made that politically possible?',
       cases:[
@@ -145,7 +165,7 @@
         { r:'Africa', t:'Mission 300', s:'Connecting 300 million people by 2030 needs subsidies: those to be connected cannot pay', c:'Fiscal reform is the precondition for finance' },
         { r:'LAC | Brazil', t:'Distributed solar lock-in', s:'Net metering is moving to partial grid cost recovery, but 47 GW is grandfathered until 2045', c:'Confronting the lock-in is a governance challenge' },
         { r:'Africa | Nigeria', t:'Cost-reflective tariff reform', s:'Below-cost tariffs bankrupt the utilities the poor depend on', c:'Capacity to sequence pricing and protection is the binding constraint' } ] },
-    { n:3, dims:['sec','eq'], title:'National competitiveness vs. cross-border interdependence',
+    { n:3, imp:["Supply-chain sovereignty reduces exposure but requires industrial investment few can afford; interdependence is efficient but vulnerable.", "Industrial strategy aligned to transitions can sustain industrial employment through reskilling; without that alignment, costs fall on workers in energy-intensive industries.", "Carbon displacement – exporting the burden while decarbonising at home – remains unresolved in every region."], dims:['sec','eq'], title:'National competitiveness vs. cross-border interdependence',
       sub:'A dependence question – on whom, for what, at what price',
       q:'Which dependencies can we live with, and which are worth paying a premium to avoid?',
       cases:[
@@ -153,7 +173,7 @@
         { r:'Europe | EU', t:'Between two manufacturing superpowers', s:'Losing investment to US subsidies and cost-competitiveness to Chinese manufacturing', c:'Coherence must fit diverse national starting points' },
         { r:'LAC', t:'Critical minerals', s:'40% of global copper and lithium reserves, an asset only with durable investment and processing', c:'Institutional strength turns reserves into an industrial position' },
         { r:'LAC | Argentina', t:'Vaca Muerta and regional gas', s:'A major gas reserve could buffer hydro variability across the region', c:'Political volatility is the binding constraint' } ] },
-    { n:4, dims:['sus','eq'], title:'Speed of transitions vs. social legitimacy',
+    { n:4, imp:["Without community acceptance, energy infrastructure is increasingly difficult to build.", "The equity failures most likely to produce backlash arise from communities forced to bear disruption without sharing in benefits.", "Permitting is the binding constraint on deployment – targets that cannot be permitted are not credible targets."], dims:['sus','eq'], title:'Speed of transitions vs. social legitimacy',
       sub:'Trust is the pacing factor',
       q:'What should be included in project design to earn social legitimacy?',
       cases:[
@@ -161,7 +181,7 @@
         { r:'Europe | Poland', t:'Coal phase-out', s:'A hybrid pathway where grid readiness and social acceptance set the speed, not ambition', c:'Move no faster than grid and coal regions can jointly bear' },
         { r:'MEGS | Lebanon', t:'Private solar', s:'1.2 GW built without the state created a two-tier energy system', c:'Regulation must prevent cost-shifting to non-solar customers' },
         { r:'LAC | Colombia', t:'Community blockage', s:'Medellín’s EPM earns social licence through shared-benefit design from the outset', c:'Social licence must be designed in, not recovered later' } ] },
-    { n:5, dims:['sec','eq','sus'], title:'The institutions we need vs. the institutions we have',
+    { n:5, imp:["Fragmented governance creates security gaps that no amount of investment can fill without coordination architecture.", "Governance failures are equity failures – costs fall disproportionately on those with least capacity to absorb them.", "Long-term decarbonisation requires policy continuity that short political cycles systematically undermine."], dims:['sec','eq','sus'], title:'The institutions we need vs. the institutions we have',
       sub:'The trade-off that determines whether the other four can be governed at all',
       q:'What new cross-sectoral architectures do we need, and how can they be built?',
       cases:[
@@ -207,7 +227,11 @@
     return '<section class="card" role="group" aria-roledescription="slide" aria-label="Trade-off ' + t.n + ' of 5"><div class="in">' +
       '<div>' + tri(t.dims, 't' + i) + '<p class="num">Trade-off ' + t.n + ' of 5</p><h3>' + esc(t.title) + '</h3>' + (t.sub ? '<p class="sub">' + esc(t.sub) + '</p>' : '') +
       '<p class="q"><b>Leadership question</b>' + esc(t.q) + '</p></div>' +
-      '<div><div class="cs-k">Case studies</div><div class="cases">' + cases + '</div></div></div></section>';
+      '<div><div class="cs-k">Case studies</div><div class="cases">' + cases + '</div></div>' +
+      '<div class="imp-w"><div class="cs-k">Trilemma implications</div><div class="imps">' +
+        [['sec','security','Energy security'],['eq','equity','Energy equity'],['sus','sustainability','Environmental sustainability']].map(function (d, k) {
+          return '<div class="imp ' + d[0] + '"><span class="ic"><img src="glyph-' + d[1] + '.png" alt=""></span><div><b>' + d[2] + '</b><p>' + esc(t.imp[k]) + '</p></div></div>';
+        }).join('') + '</div></div></div></section>';
   }).join('');
   dots.innerHTML = T.map(function (t, i) { return '<button class="tab" role="tab" data-i="' + i + '" aria-label="Go to trade-off ' + t.n + '"><span>Trade-off </span>' + t.n + '</button>'; }).join('');
 
